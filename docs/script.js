@@ -134,24 +134,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Двойной клик для полноэкранного режима
-    let clickCount = 0;
-    canvas.addEventListener('dblclick', () => {
-        if (!isFullscreen) {
-            if (document.documentElement.requestFullscreen) {
-                document.documentElement.requestFullscreen();
-            }
-            gameContainer.classList.add('fullscreen');
-            isFullscreen = true;
-        } else {
-            if (document.exitFullscreen) {
-                document.exitFullscreen();
-            }
-            gameContainer.classList.remove('fullscreen');
-            isFullscreen = false;
-        }
-    });
-
     // Запуск игры
     function startGame() {
         createBalls();
@@ -159,6 +141,17 @@ document.addEventListener('DOMContentLoaded', () => {
             cancelAnimationFrame(animationId);
         }
         animate();
+    }
+
+    // Регистрация Service Worker для PWA
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js')
+            .then((registration) => {
+                console.log('Service Worker registered:', registration);
+            })
+            .catch((error) => {
+                console.log('Service Worker registration failed:', error);
+            });
     }
 
     // Инициализация
