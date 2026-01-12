@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     
     // Опции игры
-    const BALL_COUNT = 5;
+    const BALL_COUNT = 3;
     const BALL_SPEED = 2;
     const BALL_MIN_RADIUS = 100;
     const BALL_MAX_RADIUS = 120;
