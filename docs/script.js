@@ -7,8 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Опции игры
     const BALL_COUNT = 5;
     const BALL_SPEED = 2;
-    const BALL_MIN_RADIUS = 30;
-    const BALL_MAX_RADIUS = 50;
+    const BALL_MIN_RADIUS = 100;
+    const BALL_MAX_RADIUS = 120;
 
     let balls = [];
     let animationId;
@@ -24,6 +24,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Цвета для шариков
     const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8', '#F7DC6F', '#BB8FCE'];
+
+    // Функции звуков
+    function playHitSound() {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+        oscillator.type = 'sine';
+        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.1);
+    }
+
+    function playMissSound() {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        oscillator.frequency.setValueAtTime(400, audioContext.currentTime);
+        oscillator.type = 'sawtooth';
+        gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.2);
+    }
 
     // Класс шарика
     class Ball {
@@ -89,12 +118,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const mouseX = e.clientX - rect.left;
         const mouseY = e.clientY - rect.top;
 
+        let hit = false;
         for (let i = balls.length - 1; i >= 0; i--) {
             if (balls[i].isClicked(mouseX, mouseY)) {
                 balls.splice(i, 1); // Удалить шарик
                 balls.push(new Ball()); // Добавить новый
+                hit = true;
                 break;
             }
+        }
+        if (hit) {
+            playHitSound();
+        } else {
+            playMissSound();
         }
     });
 
