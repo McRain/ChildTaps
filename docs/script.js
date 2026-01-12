@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ctx = canvas.getContext('2d');
     const gameContainer = document.getElementById('game-container');
 
+    
     // Опции игры
     const BALL_COUNT = 5;
     const BALL_SPEED = 2;
